@@ -23,7 +23,10 @@ import com.stuypulse.robot.subsystems.vision.VisionIOLimelight;
 import com.stuypulse.robot.subsystems.vision.VisionIOPhoton;
 import com.stuypulse.robot.subsystems.vision.VisionIOPhotonSim;
 
+import org.wpilib.command3.Command;
 import org.wpilib.command3.button.CommandGamepad;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.tunable.Tunables;
 
 import java.util.EnumMap;
@@ -107,7 +110,16 @@ public class RobotContainer {
     /*** BUTTONS ***/
     /***************/
 
-    private void configureButtonBindings() {}
+    private void configureButtonBindings() {
+        driver.dpadUp()
+                .onTrue(
+                        Command.noRequirements(coroutine -> drive.resetHeading(Rotation2d.ZERO))
+                                .named("Reset Heading"));
+        driver.dpadLeft()
+                .onTrue(
+                        Command.noRequirements(coroutine -> drive.resetPose(Pose2d.ZERO))
+                                .named("Reset Pose"));
+    }
 
     /**************/
     /*** AUTONS ***/

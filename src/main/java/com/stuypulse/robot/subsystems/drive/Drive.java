@@ -6,6 +6,7 @@ package com.stuypulse.robot.subsystems.drive;
 
 import static org.wpilib.units.Units.Meters;
 
+import com.stuypulse.robot.constants.FieldConstants;
 import com.stuypulse.robot.subsystems.vision.Vision.VisionConsumer;
 import com.stuypulse.robot.util.PeriodicSubsystem;
 
@@ -41,10 +42,12 @@ public class Drive extends PeriodicSubsystem {
     @Override
     public void periodic() {
         io.updateInputs(inputs);
-        Logger.processInputs("Drive/Drivetrain", inputs);
+        Logger.processInputs("Drive", inputs);
 
         poseEstimator.update(
                 inputs.gyroYaw, inputs.leftDistance.in(Meters), inputs.rightDistance.in(Meters));
+
+        FieldConstants.FIELD_2D.setRobotPose(getPose());
     }
 
     @AutoLogOutput(key = "Drive/Pose")
@@ -73,6 +76,6 @@ public class Drive extends PeriodicSubsystem {
     }
 
     public void drive(double xVelocity, double zRotation, boolean squared) {
-        drive.arcadeDrive(xVelocity, zRotation, squared);
+        drive.arcadeDrive(-xVelocity, -zRotation, squared);
     }
 }
